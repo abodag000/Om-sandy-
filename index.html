@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى Om Sandy الغالية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@300;600;900&family=Reem+Kufi:wght@700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --light-gold: #f7ef8a;
+            --dark-bg: #050505;
+        }
+
+        body, html {
+            margin: 0; padding: 0; height: 100%; width: 100%;
+            background-color: var(--dark-bg);
+            color: #fff; font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* شاشة البداية والهدية */
+        #opening-screen {
+            position: fixed; inset: 0;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+            z-index: 2000; display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            transition: 1s ease-in-out;
+        }
+
+        .gift-container {
+            cursor: pointer; position: relative;
+            animation: bounce 2s infinite;
+        }
+
+        .gift-box { font-size: 80px; filter: drop-shadow(0 0 20px var(--gold)); }
+
+        /* انيميشن ظهور Om Sandy */
+        #name-reveal {
+            position: fixed; inset: 0;
+            background: #000; z-index: 1500;
+            display: none; justify-content: center; align-items: center;
+            flex-direction: column;
+        }
+
+        .om-sandy-text {
+            font-family: 'Great Vibes', cursive; /* خط انجليزي جذاب */
+            font-size: 5rem; color: var(--gold);
+            opacity: 0; transform: scale(0.5);
+            background: linear-gradient(to right, var(--gold), #fff, var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.6));
+        }
+
+        .arabic-name {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 3rem; color: #fff; margin-top: 10px; opacity: 0;
+        }
+
+        /* المحتوى الرئيسي */
+        .main-container {
+            opacity: 0; padding: 60px 20px; max-width: 800px; margin: 0 auto;
+            transition: 2s; display: none;
+        }
+
+        .step-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 25px; padding: 35px; margin-bottom: 30px;
+            position: relative; backdrop-filter: blur(10px);
+            opacity: 0; transform: translateY(40px);
+        }
+
+        .step-number {
+            position: absolute; left: 25px; top: -15px;
+            font-family: 'Amiri', serif; font-size: 4rem;
+            color: rgba(212, 175, 55, 0.15); font-style: italic;
+        }
+
+        .step-badge {
+            background: var(--gold); color: #000;
+            padding: 4px 15px; border-radius: 50px;
+            font-weight: 900; font-size: 0.9rem; margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .step-card p { font-size: 1.3rem; line-height: 1.8; margin: 10px 0; }
+
+        .footer {
+            text-align: center; margin-top: 60px; padding: 40px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer b { font-family: 'Reem Kufi', sans-serif; font-size: 2.2rem; color: var(--gold); }
+
+        /* انيميشن */
+        @keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+        @keyframes zoomInName { 
+            0% { opacity: 0; transform: scale(0.5) rotate(-5deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="opening-screen" onclick="revealName()">
+        <div class="gift-container">
+            <div class="gift-box">🎁</div>
+        </div>
+        <p style="margin-top: 20px; color: var(--gold); letter-spacing: 3px;">إضغط لفتح مفاجأة أماني</p>
+    </div>
+
+    <div id="name-reveal">
+        <div class="om-sandy-text" id="eng-name">Om Sandy</div>
+        <div class="arabic-name" id="ara-name">أم ساندي الغالية</div>
+    </div>
+
+    <div class="main-container" id="main-content">
+        <div style="text-align: center; margin-bottom: 60px;">
+            <h2 style="font-family: 'Reem Kufi'; font-size: 3rem; color: var(--gold); margin: 0;">ميلاد سعيد</h2>
+            <p style="opacity: 0.7;">قصة حب وجمال مُهداة لكِ</p>
+        </div>
+
+        <div class="step-container">
+            <div class="step-card" id="card1">
+                <div class="step-number">١</div>
+                <div class="step-badge">البداية</div>
+                <p>❤️ عيد ميلاد حبيبة قلبى 🥰🤍</p>
+                <p>اليوم ازددتي عاماً ولم يزدك العمر إلا جمالاً ❤️..</p>
+            </div>
+
+            <div class="step-card" id="card2">
+                <div class="step-number">٢</div>
+                <div class="step-badge">الدعاء</div>
+                <p>اللهم إني استودعتك عام مضى من عمرها وعام قادم🥰</p>
+                <p>طاب العمر بك وطبتي انتي عمراً لي حتى المشيب 👭</p>
+            </div>
+
+            <div class="step-card" id="card3">
+                <div class="step-number">٣</div>
+                <div class="step-badge">الوفاء</div>
+                <p>كل سنة وانتي النعمة المقيمة بأضلعي 😍</p>
+                <p>كل سنة ومكانك في قلبي لا يشبهه أحد ❤️</p>
+            </div>
+
+            <div class="step-card" id="card4">
+                <div class="step-number">٤</div>
+                <div class="step-badge">الأمنية</div>
+                <p>كل عام وانتِ بألف خير وسعادة وراحة بال ✨</p>
+                <p>كُل عَام وسِنينك اجمّل واحـَلى 💕</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>بكل حب وتقدير، من:</p>
+            <b> عبدالرحمن البلاصي</b>
+        </div>
+    </div>
+
+    <script>
+        function revealName() {
+            const openScreen = document.getElementById('opening-screen');
+            const nameReveal = document.getElementById('name-reveal');
+            const mainContent = document.getElementById('main-content');
+            
+            // 1. إخفاء الهدية
+            openScreen.style.opacity = '0';
+            setTimeout(() => {
+                openScreen.style.display = 'none';
+                nameReveal.style.display = 'flex';
+                
+                // 2. ظهور Om Sandy
+                const engName = document.getElementById('eng-name');
+                const araName = document.getElementById('ara-name');
+                
+                engName.style.animation = 'zoomInName 1.5s forwards';
+                setTimeout(() => {
+                    araName.style.opacity = '1';
+                    araName.style.transition = '2s';
+                    
+                    // 3. الانتقال للمحتوى الرئيسي
+                    setTimeout(() => {
+                        nameReveal.style.opacity = '0';
+                        nameReveal.style.transition = '1.5s';
+                        
+                        setTimeout(() => {
+                            nameReveal.style.display = 'none';
+                            mainContent.style.display = 'block';
+                            setTimeout(() => {
+                                mainContent.style.opacity = '1';
+                                revealCards();
+                            }, 100);
+                        }, 1500);
+                    }, 3000);
+                }, 1000);
+            }, 1000);
+        }
+
+        function revealCards() {
+            const cards = [document.getElementById('card1'), document.getElementById('card2'), document.getElementById('card3'), document.getElementById('card4')];
+            cards.forEach((card, i) => {
+                setTimeout(() => {
+                    card.style.animation = 'fadeInUp 1s forwards';
+                }, i * 500);
+            });
+        }
+    </script>
+</body>
+</html>
